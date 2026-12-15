@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@/components/analytics";
@@ -85,6 +86,15 @@ export default function RootLayout({
           googleAdsConversionId={brandConfig.tracking?.googleAdsConversionId}
         />
         </LanguageProvider>
+        {/* Relofair funnel launcher: tells the funnel where this visit came from
+            (landing page, referrer, campaign), so leads show their real source in
+            Relo OS, and opens funnel links as popup or full page as set there. */}
+        <Script
+          src="https://funnel.relofair.com/embed.js"
+          data-utm-source="dag"
+          data-lang="de"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );
